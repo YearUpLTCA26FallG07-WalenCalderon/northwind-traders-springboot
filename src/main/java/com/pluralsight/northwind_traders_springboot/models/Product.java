@@ -11,18 +11,18 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ProductID")
+    @Column(name = "'ProductID'")
     private Long productId;
 
 
-    @Column(name = "ProductName")
+    @Column(name = "'ProductName'")
     private String name;
 
-    @Column(name = "CategoryID")
+    @Column(name = "'CategoryID'")
     private Long categoryId;
 
 
-    @Column(name = "UnitPrice")
+    @Column(name = "'UnitPrice'")
     private BigDecimal price;
 
 

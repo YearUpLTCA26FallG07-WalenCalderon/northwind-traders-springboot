@@ -3,9 +3,7 @@ package com.pluralsight.northwind_traders_springboot.controllers;
 import com.pluralsight.northwind_traders_springboot.models.Product;
 import com.pluralsight.northwind_traders_springboot.services.ProductService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,6 +20,22 @@ public class ProductController {
     @GetMapping
     public ResponseEntity<List<Product>> getAllProducts(){
         return ResponseEntity.ok(productService.getAllProducts()) ;
+    }
+
+    @PostMapping
+    public ResponseEntity<Product> addProduct(@RequestBody Product product){
+        return ResponseEntity.ok(productService.addProduct(product));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> UpdateProduct(@RequestBody Long id, Product product){
+        return ResponseEntity.ok(productService.updateProduct(id,product));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Product> deleteProduct(@PathVariable Long id){
+        productService.deleteProduct(id);
+        return ResponseEntity.ok().build();
     }
 
 

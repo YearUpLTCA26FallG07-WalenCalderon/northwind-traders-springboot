@@ -24,4 +24,24 @@ public class ProductService {
         return productRepository.findById(id).orElseThrow( () -> new RuntimeException("Product not found with id: " + id));
     }
 
+    public Product addProduct(Product product){
+        return productRepository.save(product);
+    }
+
+
+    public Product updateProduct(Long id, Product product) {
+        Product existing = getProductByID(id);
+
+        existing.setName(product.getName());
+        existing.setCategoryId(product.getCategoryId());
+        existing.setPrice(product.getPrice());
+
+        return productRepository.save(existing);
+    }
+
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
+
+
 }
