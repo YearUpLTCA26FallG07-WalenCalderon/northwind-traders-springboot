@@ -22,13 +22,21 @@ public class ProductController {
         return ResponseEntity.ok(productService.getAllProducts()) ;
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable("id") Long id) {
+        Product product = productService.getProductByID(id);
+        return ResponseEntity.ok(product);
+    }
+
+
     @PostMapping
     public ResponseEntity<Product> addProduct(@RequestBody Product product){
         return ResponseEntity.ok(productService.addProduct(product));
     }
 
+
     @PutMapping("/{id}")
-    public ResponseEntity<Product> UpdateProduct(@RequestBody Long id, Product product){
+    public ResponseEntity<Product> UpdateProduct(@PathVariable("id") Long id, @RequestBody Product product){
         return ResponseEntity.ok(productService.updateProduct(id,product));
     }
 
